@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="add">
+    <h1>Let's add a new item into the menu...</h1>
+    <form action="/add" method="POST" class="menu_box" enctype="multipart/form-data">
+        Name of the dish : <input type="text" name="dish_name" id="dish_name" required><br><br>
+        Image of the dish : <input type="file" name="image" required><br><br>
+        Price of the dish : <input type="number" name="dish_price" id="dish_price" required><br><br>
+        Dish Availability : <input type="radio" name="dish_available" value="Yes" required>Available
+                            <input type="radio" name="dish_available" value="No" required>Not available
+                            <br><br><br>
+        <button type="submit">Add item</button>
+    </form>
+</div>
+{% endblock %}

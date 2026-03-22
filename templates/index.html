@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class = "menu" >
+    <h1>List of Dishes</h1>
+    {% if items | length < 1 %}
+    <h3>There are no dishes </h3>
+    {% else %}
+    <table class="items">
+        <tr>
+            <th>Name of the dish</th>
+            <th>Image of the dish</th>
+            <th>Price of the dish</th>
+            <th>Dish available</th>
+            <th></th>
+            <th></th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{item.Name}}</td>
+            <td>
+                <img src="{{ url_for('static', filename=item.Image) }}" width="100">
+            </td>
+            <td>Rs.{{item.Price}}</td>
+            {% if item.Available == True %}
+            <td>Available</td>
+            {% else %}
+            <td>Not Available</td>
+            {%  endif %}
+            <td><a href="/delete/{{item.id}}">Delete</a></td>
+            <td><a href="/update/{{item.id}}">Update</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</div>
+{% endblock %}
