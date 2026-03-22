@@ -52,43 +52,27 @@ def add():
 @app.route("/update/<int:id>", methods=["GET", "POST"])
 def update(id):
     item = MyMenu.query.get_or_404(id)
-
     if request.method == "POST":
-        # Get form data
         name = request.form.get('dish_name')
         price = request.form.get('dish_price')
         available = request.form.get('dish_available')
         file = request.files.get('image')
-
-        # Validation
         if not name or not price or not available:
             return render_template('update.html', item=item)
-
-        # Convert price
         try:
             price = float(price)
         except ValueError:
             return render_template('update.html', item=item)
-
-        # Convert availability
         available = True if available == "Yes" else False
-
-        # Update fields
         item.Name = name
         item.Price = price
         item.Available = available
-
-        # Handle image (only if new one uploaded)
         if file and file.filename != "":
             filename = secure_filename(file.filename)
             file.save('static/uploads/' + filename)
             item.Image = 'uploads/' + filename
-
-        # Save changes
         db.session.commit()
-
         return redirect('/')
-
     return render_template('update.html', item=item)
 
 @app.route("/delete/<int:id>")
